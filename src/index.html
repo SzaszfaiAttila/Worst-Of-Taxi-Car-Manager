@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WoT Car Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Worst of Taxi Car Manager</h1>
+        <button id="addCarBtn" class="btn btn-primary">Add New Car</button>
+    </header>
+
+    <main class="container" id="app">
+
+        <!-- LIST VIEW -->
+        <div id="carListView">
+            <h2>Car List</h2>
+            <div id="carListMessage" class="error-message" style="display: none;"></div>
+            <table id="carTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Brand</th>
+                        <th>Model</th>
+                        <th>Owner</th>
+                        <th>Options</th>
+                    </tr>
+                </thead>
+                <tbody id="carTableBody">
+                    <tr>
+                        <td colspan="5" class="loading">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- DETAILS VIEW -->
+        <div id="carDetailView" style="display: none;">
+            <h2>Car Details</h2>
+            <div id="carDetailContent"></div>
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                <button id="backBtn" class="btn btn-secondary">Back to List</button>
+                <button id="editCarBtn" class="btn btn-primary">Edit</button>
+                <button id="deleteCarBtn" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL WINDOW -->
+    <div id="carModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="modalClose">&times;</span>
+            <h2 id="modalTitle">Adding a New Car</h2>
+            <form id="carForm">
+                <input type="hidden" id="carId">
+
+                <div class="form-group">
+                    <label for="brand">Brand *</label>
+                    <select id="brand" required>
+                        <option value="">Select a brand</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="model">Model *</label>
+                    <input type="text" id="model" required minlength="1" placeholder="eg. Aygo">
+                </div>
+
+                <div class="form-group">
+                    <label for="fuelUse">Fuel Consumption (L/100km)</label>
+                    <input type="number" id="fuelUse" step="0.1" min="0" placeholder="eg. 6.7">
+                </div>
+
+                <div class="form-group">
+                    <label for="electric">
+                        <input type="checkbox" id="electric" style="width: auto; margin-right: 0.5rem;">
+                            Electric
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label for="owner">Owner (Full Name) *</label>
+                    <input type="text" id="owner" required pattern=".* .+" placeholder="eg. Orbán Viktor">
+                </div>
+
+                <div class="form-group">
+                    <label for="dayOfCommission">Commissioning Date *</label>
+                    <input type="date" id="dayOfCommission" required>
+                </div>
+
+                <div id="formError" class="error-message" style="display: none;"></div>
+                <div class="form-actions">
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
